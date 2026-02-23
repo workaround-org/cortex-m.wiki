@@ -15,9 +15,9 @@ sequenceDiagram
     participant M as Cortex-M
 
     C->>M: GET /connector
-    M-->>C: 200 OK &lt;sessionId&gt;
+    M-->>C: "200 OK <sessionId>"
 
-    C->>M: WS /connector/&lt;sessionId&gt;
+    C->>M: "WS /connector/<sessionId>"
     M-->>C: Connection accepted
 
     C->>M: CloudEvent (assistant.message.inbound)
