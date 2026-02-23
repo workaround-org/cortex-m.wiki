@@ -1,3 +1,5 @@
+# Cortex-M Documentation
+
 Welcome to the Cortex-M documentation.
 
 ## Pages
