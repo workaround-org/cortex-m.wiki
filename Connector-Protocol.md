@@ -40,7 +40,7 @@ Sessions are currently kept in-memory; a Postgres-backed store is planned.
 **Example (curl):**
 
 ```bash
-SESSION=$(curl -s http://localhost:8080/connector)
+SESSION=$(curl -s http://localhost:8080/api/cortex-m/v1/connector)
 echo $SESSION
 # e.g. 3f2a1b4c-8d9e-4f0a-b1c2-d3e4f5a6b7c8
 ```
@@ -59,7 +59,7 @@ immediately with an `UnauthorizedException`.
 **Example (wscat):**
 
 ```bash
-wscat -c ws://localhost:8080/connector/$SESSION
+wscat -c ws://localhost:8080/api/cortex-m/v1/connector/$SESSION
 ```
 
 ---
