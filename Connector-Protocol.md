@@ -35,7 +35,12 @@ GET /connector
 ```
 
 Returns a plain-text UUID that must be used as the WebSocket path parameter.
-Sessions are currently kept in-memory; a Postgres-backed store is planned.
+Sessions are persisted in Postgres and remain valid across Cortex-M restarts.
+
+> **Planned — API Token Authentication:**
+> In a future release, this endpoint will require authentication.
+> Connectors will need to provide an API token via the HTTP `Authorization` header (e.g. `Authorization: Bearer <token>`).
+> The endpoint is currently unauthenticated.
 
 **Example (curl):**
 
@@ -173,6 +178,4 @@ Cortex-M responds synchronously on the same WebSocket connection with `type: "as
 
 ## Known Limitations
 
-- Sessions are **in-memory only**. Restarting Cortex-M invalidates all active sessions.
-- There is currently **no reconnection handshake**; connectors must re-request a session token after a restart.
 - The protocol is **work in progress** and may change before a stable release.
