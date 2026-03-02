@@ -13,17 +13,13 @@ Because connectors initiate the connection, they never need to be publicly expos
 sequenceDiagram
     participant C as Connector
     participant M as Cortex-M
-
-    C->>M: GET /connector
-    M-->>C: "200 OK <sessionId>"
-
-    C->>M: "WS /connector/<sessionId>"
-    M-->>C: Connection accepted
-
-    C->>M: CloudEvent (assistant.message.inbound)
-    M-->>C: CloudEvent (assistant.message.outbound)
-
-    note over C,M: Message exchange repeats…
+    C ->> M: GET /connector
+    M -->> C: "200 OK <sessionId>"
+    C ->> M: "WS /connector/<sessionId>"
+    M -->> C: Connection accepted
+    C ->> M: CloudEvent (assistant.message.inbound)
+    M -->> C: CloudEvent (assistant.message.outbound)
+    note over C, M: Message exchange repeats…
 ```
 
 ---
@@ -39,7 +35,8 @@ Sessions are persisted in Postgres and remain valid across Cortex-M restarts.
 
 > **Planned — API Token Authentication:**
 > In a future release, this endpoint will require authentication.
-> Connectors will need to provide an API token via the HTTP `Authorization` header (e.g. `Authorization: Bearer <token>`).
+> Connectors will need to provide an API token via the HTTP `Authorization` header (e.g.
+`Authorization: Bearer <token>`).
 > The endpoint is currently unauthenticated.
 
 **Example (curl):**
@@ -69,6 +66,24 @@ wscat -c ws://localhost:8080/api/cortex-m/v1/connector/$SESSION
 
 ---
 
+## Keepalive — Ping / Pong
+
+Before sending a full CloudEvent, connectors can verify the connection is alive with a lightweight ping:
+
+```
+→ ping
+← pong
+```
+
+Send the plain text string `ping` (case-insensitive). The server replies with the plain text string `pong`.
+This is handled before any JSON parsing and requires no session state, making it safe to use as a health check at any
+point during the connection lifetime.
+
+> **Recommended:** Connectors should send a `ping` at regular intervals (e.g. every 60 seconds) to keep the connection
+> alive and detect stale connections early.
+
+---
+
 ## Step 3 — Send a Message (Inbound Event)
 
 Send a CloudEvents 1.0 JSON object with `type: "assistant.message.inbound"`.
@@ -91,7 +106,7 @@ classDiagram
         roomId: string
         text: string
     }
-    CloudEvent --> InboundData : data
+    CloudEvent --> InboundData: data
 ```
 
 | Field                 | Type   | Required | Description                                                   |
